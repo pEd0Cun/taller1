@@ -1,38 +1,22 @@
-import React from "react";
-import { View, Text, StyleSheet } from "react-native";
 import { useUser } from "@/context/UserContext";
+import { StyleSheet, Text, View } from "react-native";
 
 export default function ProfileScreen() {
-  const { name } = useUser();
+  const { user } = useUser();
 
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Perfil</Text>
 
-      <Text>Nombre leído desde Context:</Text>
-
-      <Text style={styles.name}>
-        {name || "No hay nombre disponible"}
-      </Text>
+      <Text>Nombre: {user.name}</Text>
+      <Text>Correo: {user.email}</Text>
+      <Text>Carrera: {user.career}</Text>
+      <Text>Semestre: {user.semester}</Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 20,
-    justifyContent: "center",
-  },
-  title: {
-    fontSize: 22,
-    fontWeight: "bold",
-    marginBottom: 20,
-  },
-  name: {
-    fontSize: 18,
-    fontWeight: "bold",
-    marginTop: 10,
-    color: "blue",
-  },
+  container: { flex: 1, padding: 20, justifyContent: "center" },
+  title: { fontSize: 22, fontWeight: "bold", marginBottom: 20 },
 });

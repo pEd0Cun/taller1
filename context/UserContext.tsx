@@ -1,28 +1,28 @@
-import React, { createContext, useContext, useState, ReactNode } from "react";
+import React, { createContext, ReactNode, useContext, useState } from "react";
 
 type UserData = {
   name: string;
   email: string;
-  carrera: string;
-  semestre: string;
-  darkMode: boolean;
+  career: string;
+  semester: string;
 };
 
 type UserContextType = {
   user: UserData;
-  setUser: (user: UserData) => void;
+  setUser: (value: UserData) => void;
 };
 
 const UserContext = createContext<UserContextType | undefined>(undefined);
 
+const initialUser: UserData = {
+  name: "",
+  email: "",
+  career: "",
+  semester: "",
+};
+
 export const UserProvider = ({ children }: { children: ReactNode }) => {
-  const [user, setUser] = useState<UserData>({
-    name: "",
-    email: "",
-    carrera: "",
-    semestre: "",
-    darkMode: false,
-  });
+  const [user, setUser] = useState<UserData>(initialUser);
 
   return (
     <UserContext.Provider value={{ user, setUser }}>
@@ -33,6 +33,10 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
 
 export const useUser = () => {
   const context = useContext(UserContext);
-  if (!context) throw new Error("useUser must be used inside UserProvider");
+
+  if (!context) {
+    throw new Error("useUser debe usarse dentro de UserProvider");
+  }
+
   return context;
 };
